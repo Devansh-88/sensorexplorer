@@ -13,7 +13,7 @@ class LoginPage(QWidget):
         self.ui = Ui_LoginWindow()
         self.ui.setupUi(self)
         self.setAttribute(Qt.WA_StyledBackground, True)
-        # self.showFullScreen()
+        self.showFullScreen()
 
 
 
