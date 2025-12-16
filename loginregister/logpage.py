@@ -18,7 +18,7 @@ class LoginPage(QWidget):
 
 
 
-        # Connect signals
+        
         self.ui.loginButton.clicked.connect(self.handle_login)
         self.ui.registerButton.clicked.connect(self.handle_register)
         self.ui.forgotLabel.linkActivated.connect(self.handle_forgot_password)
@@ -26,7 +26,7 @@ class LoginPage(QWidget):
         self.ui.other_opt_2.clicked.connect(self.handle_otheropts) 
         self.ui.other_opt_3.clicked.connect(self.handle_otheropts) 
 
-        # Set window properties
+        
         self.setWindowTitle("Sensor Explorer - Login")
 
     def handle_login(self):
