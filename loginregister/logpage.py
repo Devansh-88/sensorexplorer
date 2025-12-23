@@ -3,6 +3,7 @@ import regpage
 from PySide6.QtWidgets import QApplication, QWidget, QMessageBox, QLabel
 from PySide6.QtCore import Qt, QTimer
 from login import Ui_LoginWindow
+from auth_controller import login_user
 
 
     
@@ -35,15 +36,11 @@ class LoginPage(QWidget):
 
 
 
-        if username and password:
-            if username == "admin" and password == "password":  
-                QMessageBox.information(self, "Login Successful", "Welcome to Sensor Explorer!")
-                
-                self.close()
-            else:
-                QMessageBox.warning(self, "Login Failed", "Invalid username or password.")
+        if login_user(username, password):
+            QMessageBox.information(self, "Login Successful", f"Welcome, {username}!")
+            self.close()
         else:
-            QMessageBox.warning(self, "Input Error", "Please enter both username and password.")
+            QMessageBox.warning(self, "Login Failed", "Invalid username or password.")    
 
     def handle_register(self):
         self.register_window = regpage.RegisterPage()

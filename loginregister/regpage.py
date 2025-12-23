@@ -1,8 +1,12 @@
 import sys
+from models import create_user_table
 import logpage
 from PySide6.QtWidgets import QApplication, QWidget, QMessageBox
 from PySide6.QtCore import Qt
 from register import Ui_RegisterWindow
+from auth_controller import register_user
+
+create_user_table()
 
 class RegisterPage(QWidget):
     def __init__(self):
@@ -10,7 +14,6 @@ class RegisterPage(QWidget):
         self.ui = Ui_RegisterWindow()
         self.ui.setupUi(self)
         self.setAttribute(Qt.WA_StyledBackground, True)
-        self.showFullScreen()
 
        
         self.ui.registerButton.clicked.connect(self.handle_register)
@@ -35,11 +38,11 @@ class RegisterPage(QWidget):
             QMessageBox.warning(self, "Input Error", "Passwords do not match.")
             return
 
-        QMessageBox.information(self, "Registration Successful", "You have been registered successfully!")
-        self.login_window = logpage.LoginPage()
-        self.login_window.show()
-        self.close()
-
+        if register_user(username, email, password):
+            QMessageBox.information(self, "Registration Successful", "You have been registered successfully!")
+            self.login_window = logpage.LoginPage()
+            self.login_window.show()
+            self.close()
 
 
     def handle_otheropts(self):
